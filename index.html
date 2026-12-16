@@ -58,6 +58,7 @@ details.sec summary::before{content:"▸ ";color:var(--pri)}details[open].sec su
   <img id="thumb" alt="">
   <div id="zh" class="small" style="display:none">사진을 누르면 확대해서 볼 수 있어요.</div>
   <div id="ocrst" class="small"></div>
+  <div class="small">글자 인식이 정확하지 않으면 휴대폰 기본 기능으로 글자를 복사해 아래 칸에 붙여넣으세요. (아이폰: 사진 앱에서 글자를 길게 눌러 복사 / 갤럭시·안드로이드: 갤러리·구글 렌즈의 텍스트 복사)</div>
   <label for="txt">광고 문구 (자동 인식 결과가 여기에 표시되며, 틀린 글자는 고쳐 주세요. 직접 붙여넣기도 가능)</label>
   <textarea id="txt" placeholder="광고에 적힌 문구를 입력하세요"></textarea>
   <label for="rv">광고에 의료광고 심의번호가 표시되어 있나요?</label>
@@ -253,6 +254,22 @@ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('rep').value
  if(!k&&!o)return;$('inapp').style.display='block';
  if(k){$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}else{$('ext').style.display='none';}
 })();
+async function prep(f){
+ const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('이미지를 읽을 수 없습니다'));i.src=URL.createObjectURL(f);});
+ const sc=Math.min(2.5,Math.max(1,2400/Math.max(img.width,img.height))),W=Math.round(img.width*sc),H=Math.round(img.height*sc);
+ const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c;};
+ const a=mk(),g=a.getContext('2d');g.drawImage(img,0,0,W,H);
+ const d=g.getImageData(0,0,W,H),p=d.data,hist=new Uint32Array(256),n=W*H;
+ for(let i=0;i<p.length;i+=4){const y=(p[i]*.299+p[i+1]*.587+p[i+2]*.114)|0;p[i]=y;hist[y]++;}
+ let lo=0,hi=255,s=0;
+ for(;lo<255&&(s+=hist[lo])<n*.02;lo++);s=0;
+ for(;hi>0&&(s+=hist[hi])<n*.02;hi--);
+ const k=hi>lo+20?255/(hi-lo):1,b=mk(),h=b.getContext('2d'),e=h.createImageData(W,H),q=e.data;
+ for(let i=0;i<p.length;i+=4){const y=Math.max(0,Math.min(255,(p[i]-lo)*k));p[i]=p[i+1]=p[i+2]=y;p[i+3]=255;q[i]=q[i+1]=q[i+2]=255-y;q[i+3]=255;}
+ g.putImageData(d,0,0);h.putImageData(e,0,0);URL.revokeObjectURL(img.src);
+ return [a,b];
+}
+function merge(a){const seen=new Set(),o=[];a.forEach(t=>t.split('\n').forEach(l=>{l=l.replace(/[ \t]+/g,' ').trim();if((l.match(/[가-힣A-Za-z0-9]/g)||[]).length>=2&&!seen.has(l)){seen.add(l);o.push(l);}}));return o.join('\n');}
 $('drop').onclick=()=>$('file').click();
 function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s);});}
 $('file').onchange=async e=>{
@@ -262,10 +279,13 @@ $('file').onchange=async e=>{
  try{
   if(!window.Tesseract) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js');
   const job=(async()=>{
-   const w=await Tesseract.createWorker('kor+eng',1,{logger:m=>{if(m.status==='recognizing text')st.textContent='글자 인식 중… '+Math.round(m.progress*100)+'%';}});
-   const r=await w.recognize(f); await w.terminate(); return r.data.text;
+   let pass=0;const cv=await prep(f);
+   const w=await Tesseract.createWorker('kor+eng',1,{logger:m=>{if(m.status==='recognizing text')st.textContent='글자 인식 중… ('+pass+'/2) '+Math.round(m.progress*100)+'%';}});
+   await w.setParameters({tessedit_pageseg_mode:(Tesseract.PSM&&Tesseract.PSM.SPARSE_TEXT)||'11',preserve_interword_spaces:'1'});
+   const out=[];for(const c of cv){pass++;const r=await w.recognize(c);out.push(r.data.text);}
+   await w.terminate(); return merge(out);
   })();
-  const text=await Promise.race([job,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),120000))]);
+  const text=await Promise.race([job,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),240000))]);
   $('txt').value=text.replace(/[ \t]+/g,' ').trim();
   st.textContent='인식 완료. 틀린 글자가 있으면 고친 뒤 점검하세요.';
  }catch(err){
