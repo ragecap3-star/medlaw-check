@@ -58,6 +58,7 @@ details.sec summary::before{content:"▸ ";color:var(--pri)}details[open].sec su
   <img id="thumb" alt="">
   <div id="zh" class="small" style="display:none">사진을 누르면 확대해서 볼 수 있어요.</div>
   <div id="ocrst" class="small"></div>
+  <div id="ocrwarn" class="small" style="display:none;color:var(--org);font-weight:600">⚠ 그림 속 글자는 자동 인식이 정확하지 않습니다. 인식된 글자를 확인하고, 놓친 문구(심의번호, 가격·할인율, 무료·소개·상품권 같은 혜택 문구)는 아래 칸에 직접 추가로 적어 주세요.</div>
   <div class="small">글자 인식이 정확하지 않으면 휴대폰 기본 기능으로 글자를 복사해 아래 칸에 붙여넣으세요. (아이폰: 사진 앱에서 글자를 길게 눌러 복사 / 갤럭시·안드로이드: 갤러리·구글 렌즈의 텍스트 복사)</div>
   <label for="txt">광고 문구 (자동 인식 결과가 여기에 표시되며, 틀린 글자는 고쳐 주세요. 직접 붙여넣기도 가능)</label>
   <textarea id="txt" placeholder="광고에 적힌 문구를 입력하세요"></textarea>
@@ -79,6 +80,20 @@ details.sec summary::before{content:"▸ ";color:var(--pri)}details[open].sec su
   <div id="tc" class="card" style="display:none"></div>
   <div class="card">
     <a class="btn red" href="https://www.epeople.go.kr" target="_blank" rel="noopener">국민신문고에 신고하기</a>
+    <details class="sec" open style="margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--bg)"><summary class="t" style="cursor:pointer">국민신문고 신고 방법 (단계별 안내)</summary>
+    <ol style="padding-left:20px;margin:8px 0">
+    <li><b>자료 준비</b><br>광고 캡처(심의번호 위치가 보이는 전체 화면), 광고 게시 주소(URL), 확인한 날짜·시간, 의료기관 이름과 소재지를 준비합니다. 광고는 삭제될 수 있으니 먼저 저장해 두세요.</li>
+    <li><b>국민신문고 접속</b><br>위의 빨간 버튼을 누르거나 주소창에 epeople.go.kr를 입력합니다. 휴대폰에서는 국민신문고 앱이나 모바일 웹을 쓸 수 있습니다.</li>
+    <li><b>로그인(본인 확인)</b><br>회원이 아니면 가입한 뒤 로그인합니다. 실명 확인이 필요하며, 간편인증 등 화면에 나온 방법으로 인증합니다.</li>
+    <li><b>민원 신청 메뉴 선택</b><br>메인 화면의 민원신청 메뉴에서 신고·민원 접수 유형을 고릅니다. 메뉴 이름은 화면 개편에 따라 달라질 수 있습니다.</li>
+    <li><b>처리 기관 지정</b><br>광고한 의료기관의 소재지를 관할하는 시·군·구 보건소를 처리 기관으로 선택합니다. 잘 모르겠으면 화면 안내에 따라 접수하거나 110에 문의하세요.</li>
+    <li><b>제목 작성</b><br>예) ‘OO치과 불법 의료광고 신고(무심의·환자 유인)’처럼 대상과 내용을 한 줄로 씁니다.</li>
+    <li><b>내용 작성</b><br>아래 ‘신고 내용 초안 복사’를 눌러 복사한 뒤 내용 칸에 붙여넣고, 의료기관명·소재지·URL·확인 일시 빈칸을 채웁니다. 확인한 사실 위주로 쓰고 단정적 표현은 피합니다.</li>
+    <li><b>증빙 첨부</b><br>광고 캡처 이미지를 첨부합니다. 파일 용량·개수 제한이 있을 수 있으니 화면의 안내 문구를 확인하세요.</li>
+    <li><b>답변 방법 선택 후 제출</b><br>처리 결과를 받을 방법(문자·이메일 등)을 고르고 제출합니다. 접수번호가 화면에 표시되니 캡처해 두세요.</li>
+    <li><b>진행 확인</b><br>로그인 후 나의 민원(민원 조회) 메뉴에서 접수·처리 상태를 확인합니다. 보건소가 사실 확인을 위해 추가 자료를 요청할 수 있습니다.</li>
+    </ol>
+    <div class="small">※ 절차와 메뉴 이름은 국민신문고 화면 개편에 따라 달라질 수 있습니다. 문의: 정부민원안내콜센터 110(국번 없이), 국민신문고 시스템 이용 문의 1600-8172. 조사 결과 경찰 수사로 이어질 경우 신고인에게 출석 요청이 올 수 있으니 ‘경찰 출석 대비’ 탭을 참고하세요. 허위 사실로 신고하면 책임을 질 수 있으므로 확인한 사실만 적으세요.</div></details>
     <p class="small">광고 게시자(의료기관)의 관할 보건소에도 신고할 수 있습니다. 게시 주소(URL), 캡처, 게시 일자를 함께 첨부하세요.</p>
     <div class="small">점검 결과로 작성한 초안입니다. 빈칸(의료기관명, 주소, URL 등)을 채워서 국민신문고 신고 내용에 붙여넣으세요.</div>
     <textarea id="rep" style="min-height:380px"></textarea>
@@ -231,7 +246,7 @@ function run(){
  const risk=cs.filter(c=>c.level==='risk').length, chk=cs.filter(c=>c.level==='check').length;
  const s=$('sum'); s.className='sum '+(risk?'risk':chk?'check':'ok');
  s.textContent=risk?`위반 의심 ${risk}건, 확인 필요 ${chk}건`:chk?`확인 필요 ${chk}건`:'세 유형에서 감지된 항목이 없습니다 (다른 유형은 점검하지 않음)';
- $('ta').innerHTML=cs.map(sec).join('')+sumBox(cs);
+ $('ta').innerHTML=cs.map(sec).join('')+sumBox(cs)+'<p class="small">※ 그림 속 글자는 자동 인식이 정확하지 않아 놓친 문구가 있을 수 있습니다. 광고 원본에서 심의번호, 가격·할인율, 무료·소개·상품권 등 혜택 문구를 확인해 광고 문구 칸에 추가로 입력한 뒤 다시 점검해 주세요.</p>';
  const flagged=keys.filter((k,i)=>cs[i].level!=='ok');
  const pk=flagged.length?flagged:keys;
  $('tb').innerHTML=pk.map(k=>{const t={review:'① 무심의 광고',ind:'② 환자 유인',dc:'③ 비급여 할인'}[k];
@@ -274,7 +289,7 @@ $('drop').onclick=()=>$('file').click();
 function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s);});}
 $('file').onchange=async e=>{
  const f=e.target.files[0]; if(!f) return;
- $('thumb').src=URL.createObjectURL(f); $('thumb').style.display='block';$('zh').style.display='block';
+ $('thumb').src=URL.createObjectURL(f); $('thumb').style.display='block';$('zh').style.display='block';$('ocrwarn').style.display='block';
  const st=$('ocrst'); st.textContent='글자 인식 준비 중… (처음에는 한글 데이터를 내려받느라 1분 가까이 걸릴 수 있어요)';
  try{
   if(!window.Tesseract) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js');
@@ -287,7 +302,7 @@ $('file').onchange=async e=>{
   })();
   const text=await Promise.race([job,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),240000))]);
   $('txt').value=text.replace(/[ \t]+/g,' ').trim();
-  st.textContent='인식 완료. 틀린 글자가 있으면 고친 뒤 점검하세요.';
+  st.textContent='인식 완료. 그림 속 글자는 놓치거나 틀리게 읽을 수 있어요. 아래 칸을 확인해 틀린 글자를 고치고, 빠진 문구(특히 심의번호·가격·혜택 문구)는 직접 추가한 뒤 점검하세요.';
  }catch(err){
   st.textContent='글자 인식을 실행하지 못했습니다. '+(/KAKAOTALK/i.test(navigator.userAgent)?'카카오톡 안에서는 제한될 수 있어 외부 브라우저로 열어야 합니다. ':'')+'광고 문구를 아래 칸에 직접 입력하거나 붙여넣어 주세요. (사유: '+String((err&&err.message)||err)+')';
  }
